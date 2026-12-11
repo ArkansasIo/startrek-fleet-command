@@ -1,9 +1,11 @@
-import { defineConfig, Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+// GitHub Pages hosts project sites below /<repository-name>/.
+// The local development server and other deployments keep the root base.
+export default defineConfig(() => ({
+  base: process.env.GITHUB_PAGES === "true" ? "/startrek-fleet-command/" : "/",
   server: {
     host: "::",
     port: 5173,
